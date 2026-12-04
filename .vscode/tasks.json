@@ -1,0 +1,20 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Java",
+      "type": "shell",
+      "command": "java",
+      "args": ["${file}"],
+      "presentation": {
+        "echo": false,
+        "clear": true,
+        "focus": true,
+        "panel": "shared",
+        "showReuseMessage": false
+      },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}
