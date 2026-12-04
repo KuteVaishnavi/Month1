@@ -12,5 +12,6 @@ public class ReverseNumber {
             n=n/10;
         }
         System.out.println("The reverse of a number is: " + rev);
+        sc.close();
     }
 }
