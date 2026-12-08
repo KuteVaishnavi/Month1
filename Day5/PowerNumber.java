@@ -1,8 +1,8 @@
 import java.util.Scanner;
 
 public class PowerNumber {
-        public static int powerNumber(int x, int y){
-            int num=1;
+        public static long powerNumber(int x, int y){
+            long num=1;
             for(int i=1;i<=y;i++){
                  num=num*2;
             }
@@ -15,9 +15,14 @@ public class PowerNumber {
         
         int a=sc.nextInt();
         int b=sc.nextInt();
-       
-        System.out.println(powerNumber(a,b));
-        sc.close();
+
+        if(b<0){
+           System.out.println("Please enter a power of 0 or more"); 
+        }else{
+           System.out.println(a + " to the power " + b + " is : " + powerNumber(a,b));
+        }
+       sc.close();
+        
         
 }
 }
