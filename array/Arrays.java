@@ -287,6 +287,79 @@ maxSubArraySum(numbers);
 }
 */
 
-//max subarray sum III : Kadane's algo
-    
+//max subarray sum III : Kadane's algo : tc=O(n) sc=O(1)
+/*public static void maxSubArraySum(int numbers[]){
+    int currSum=0;
+    int ms=Integer.MIN_VALUE;
+for(int i=0;i<numbers.length;i++){
+    currSum=currSum+numbers[i];
+    ms=Math.max(currSum, ms);
+if(currSum<0){
+    currSum=0;
+}
+
+
+}
+System.out.println("max subarray sum is:"+ ms);
+}
+public static void main(String[] args){
+int numbers[]={-2,-3,-4,-1,-2,-1,-5,-3};
+maxSubArraySum(numbers);
+}
+ */
+
+//trapped rainwater : tc=O(n) sc=O(n), bcz 2 extra arrays
+/* 
+public static int trappedRainwater(int height[]){
+//leftmax 
+int n=height.length;
+int leftmax[]=new int [n];
+leftmax[0]=height[0];
+for(int i=1;i<n;i++){
+    leftmax[i]=Math.max((leftmax[i-1]),height[i]);
+}
+//rightmax 
+int rightmax[]=new int [n];
+rightmax[n-1]=height[n-1];
+for(int i=n-2;i>=0;i--){
+rightmax[i]=Math.max(rightmax[i+1],height[i]);
+}
+//min(leftmax,rightmax)=water level
+int trappedwater=0;
+for(int i=0;i<n;i++){
+int waterlevel=Math.min(leftmax[i],rightmax[i]);
+
+//trapped water: waterlevel-height[i]
+trappedwater+=waterlevel-height[i];
+}
+return trappedwater;
+}
+public static void main(String[] args){
+int height[]={4,2,0,6,3,2,5};
+System.out.println(trappedRainwater(height));
+}
+
+*/
+
+//buy and sell stocks
+/*public static int buyAndSellStocks(int prices[]){
+    int buyPrice= Integer.MAX_VALUE;
+    int maxProfit=0;
+
+    for(int i=0;i<prices.length;i++){
+        if(buyPrice<prices[i]){//profit
+            int profit=prices[i]- buyPrice; //today's profit
+            maxProfit=Math.max(maxProfit, profit);
+        }else{
+            buyPrice=prices[i];
+        }
+    }
+    return maxProfit;
+}
+public static void main(String[] args){
+int prices[]={7,1,5,3,6,4};
+System.out.println(buyAndSellStocks(prices));
+}*/
+
+
 }
