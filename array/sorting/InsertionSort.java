@@ -1,5 +1,6 @@
 package array.sorting;
-
+//Time: O(n²) in the worst case (array in reverse order), 
+// O(n) in the best case (already sorted). Space: O(1).
 public class InsertionSort {
     public static void insertionS(int arr[]) {
         for (int i = 1; i < arr.length; i++) {
